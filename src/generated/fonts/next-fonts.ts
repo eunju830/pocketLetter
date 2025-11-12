@@ -29,3 +29,31 @@ export const pretendard = localFont({
     },
   ],
 })
+
+export const ridiBatang = localFont({
+  variable: '--font-ridi-batang',
+  display: 'swap',
+  preload: true,
+  fallback: ['serif'],
+  src: [
+    {
+      style: 'normal',
+      weight: '400',
+      path: '../../../public/fonts/RIDIBatang.otf',
+    },
+  ],
+})
+
+export const ownglyph = localFont({
+  variable: '--font-ownglyph',
+  display: 'swap',
+  preload: true,
+  fallback: ['sans-serif'],
+  src: [
+    {
+      style: 'normal',
+      weight: '400',
+      path: '../../../public/fonts/ownglyph.ttf',
+    },
+  ],
+})
