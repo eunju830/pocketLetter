@@ -4,11 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-patchedDependencies:
-  lodash@4.17.21:
-    hash: nr57ebquzv42iqfy5rzs3pj7sy
-    path: patches/lodash@4.17.21.patch
-
 importers:
 
   .:
@@ -66,7 +61,7 @@ importers:
         version: 2.12.0
       lodash:
         specifier: ^4.17.21
-        version: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+        version: 4.17.21
       lodash-es:
         specifier: ^4.17.21
         version: 4.17.21
@@ -5575,7 +5570,7 @@ snapshots:
       chalk: 3.0.0
       css.escape: 1.5.1
       dom-accessibility-api: 0.6.3
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
       redent: 3.0.0
     optionalDependencies:
       '@jest/globals': 29.7.0
@@ -5599,7 +5594,7 @@ snapshots:
       '@toktokhan-dev/universal': 0.0.8
       clear: 0.1.0
       enquirer: 2.4.1
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
     transitivePeerDependencies:
       - esbuild
 
@@ -5608,7 +5603,7 @@ snapshots:
       '@toktokhan-dev/cli': 0.0.11(esbuild@0.21.5)
       '@toktokhan-dev/node': 0.0.10
       eta: 3.5.0
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
       prettier-plugin-organize-imports: 3.2.4(prettier@3.3.2)(typescript@5.4.5)
       swagger-typescript-api: 13.1.1
     transitivePeerDependencies:
@@ -5628,7 +5623,7 @@ snapshots:
       '@toktokhan-dev/node': 0.0.10
       '@toktokhan-dev/universal': 0.0.8
       eta: 3.5.0
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
       svgson: 5.3.1
     transitivePeerDependencies:
       - esbuild
@@ -5639,7 +5634,7 @@ snapshots:
       '@toktokhan-dev/node': 0.0.10
       '@toktokhan-dev/universal': 0.0.8
       eta: 3.5.0
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
     transitivePeerDependencies:
       - esbuild
 
@@ -5648,7 +5643,7 @@ snapshots:
       '@toktokhan-dev/cli': 0.0.11(esbuild@0.21.5)
       '@toktokhan-dev/node': 0.0.10
       '@toktokhan-dev/universal': 0.0.8
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
     transitivePeerDependencies:
       - esbuild
 
@@ -5664,7 +5659,7 @@ snapshots:
       enquirer: 2.4.1
       figlet: 1.8.1
       joycon: 3.1.1
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
     transitivePeerDependencies:
       - esbuild
 
@@ -5689,7 +5684,7 @@ snapshots:
       eta: 3.5.0
       execa: 8.0.1
       globby: 13.2.2
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
       minimatch: 9.0.5
       ora: 8.2.0
       prettier: 3.3.2
@@ -5724,7 +5719,7 @@ snapshots:
       '@toktokhan-dev/react-universal': 0.0.12(react-dom@18.3.1(react@18.3.1))(scheduler@0.25.0)
       '@toktokhan-dev/universal': 0.0.8
       dayjs: 1.11.11
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
       react: 18.3.1
       react-cookie: 7.1.4(react@18.3.1)
       react-dom: 18.3.1(react@18.3.1)
@@ -5737,12 +5732,12 @@ snapshots:
 
   '@toktokhan-dev/universal@0.0.8':
     dependencies:
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
 
   '@toktokhan-dev/zustand-create-store-context@0.0.5':
     dependencies:
       '@toktokhan-dev/universal': 0.0.8
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
 
   '@toktokhan-dev/zustand-react@0.0.3':
     dependencies:
@@ -5752,7 +5747,7 @@ snapshots:
   '@toktokhan-dev/zustand-with-setter@0.0.6':
     dependencies:
       '@toktokhan-dev/universal': 0.0.8
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
 
   '@tootallnate/once@2.0.0': {}
 
@@ -5763,7 +5758,7 @@ snapshots:
       '@babel/traverse': 7.23.2
       '@babel/types': 7.17.0
       javascript-natural-sort: 0.7.1
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
       prettier: 3.3.2
     transitivePeerDependencies:
       - supports-color
@@ -5775,7 +5770,7 @@ snapshots:
       '@babel/traverse': 7.28.0
       '@babel/types': 7.27.0
       javascript-natural-sort: 0.7.1
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
       prettier: 3.3.2
     transitivePeerDependencies:
       - supports-color
@@ -8453,7 +8448,7 @@ snapshots:
 
   lodash.merge@4.6.2: {}
 
-  lodash@4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy): {}
+  lodash@4.17.21: {}
 
   log-symbols@6.0.0:
     dependencies:
@@ -9356,7 +9351,7 @@ snapshots:
       consola: 3.4.2
       eta: 2.2.0
       js-yaml: 4.1.0
-      lodash: 4.17.21(patch_hash=nr57ebquzv42iqfy5rzs3pj7sy)
+      lodash: 4.17.21
       nanoid: 5.1.5
       swagger-schema-official: 2.0.0-bab6bed
       swagger2openapi: 7.0.8
