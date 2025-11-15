@@ -1,5 +1,87 @@
 import { Icon, IconProps } from '@chakra-ui/react'
 
+export const CaretLeftIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <svg viewBox="0 0 28 28" fill="none">
+      <g clipPath="url(#clip0_14056_926)">
+        <path
+          d="M17.5 22.75L8.75 14L17.5 5.25"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+      <defs>
+        <clipPath id="clip0_14056_926">
+          <rect width="28" height="28" fill="white" />
+        </clipPath>
+      </defs>
+    </svg>
+  </Icon>
+)
+
+export const DotsThreeVerticalIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <svg viewBox="0 0 28 28" fill="none">
+      <g clipPath="url(#clip0_14056_1171)">
+        <path
+          d="M14 15.3125C14.7249 15.3125 15.3125 14.7249 15.3125 14C15.3125 13.2751 14.7249 12.6875 14 12.6875C13.2751 12.6875 12.6875 13.2751 12.6875 14C12.6875 14.7249 13.2751 15.3125 14 15.3125Z"
+          fill="#333537"
+        />
+        <path
+          d="M14 7.875C14.7249 7.875 15.3125 7.28737 15.3125 6.5625C15.3125 5.83763 14.7249 5.25 14 5.25C13.2751 5.25 12.6875 5.83763 12.6875 6.5625C12.6875 7.28737 13.2751 7.875 14 7.875Z"
+          fill="#333537"
+        />
+        <path
+          d="M14 22.75C14.7249 22.75 15.3125 22.1624 15.3125 21.4375C15.3125 20.7126 14.7249 20.125 14 20.125C13.2751 20.125 12.6875 20.7126 12.6875 21.4375C12.6875 22.1624 13.2751 22.75 14 22.75Z"
+          fill="#333537"
+        />
+      </g>
+      <defs>
+        <clipPath id="clip0_14056_1171">
+          <rect width="28" height="28" fill="white" />
+        </clipPath>
+      </defs>
+    </svg>
+  </Icon>
+)
+
+export const ImageSquareIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <svg viewBox="0 0 24 24" fill="none">
+      <g clipPath="url(#clip0_14056_914)">
+        <path
+          d="M19.5 3.75H4.5C4.08579 3.75 3.75 4.08579 3.75 4.5V19.5C3.75 19.9142 4.08579 20.25 4.5 20.25H19.5C19.9142 20.25 20.25 19.9142 20.25 19.5V4.5C20.25 4.08579 19.9142 3.75 19.5 3.75Z"
+          stroke="#888C91"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M9 10.5C9.82843 10.5 10.5 9.82843 10.5 9C10.5 8.17157 9.82843 7.5 9 7.5C8.17157 7.5 7.5 8.17157 7.5 9C7.5 9.82843 8.17157 10.5 9 10.5Z"
+          stroke="#888C91"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M5.31445 20.2506L15.5941 9.96996C15.6638 9.90023 15.7465 9.84491 15.8376 9.80717C15.9286 9.76943 16.0262 9.75 16.1248 9.75C16.2233 9.75 16.3209 9.76943 16.412 9.80717C16.503 9.84491 16.5857 9.90023 16.6554 9.96996L20.2498 13.5653"
+          stroke="#888C91"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+      <defs>
+        <clipPath id="clip0_14056_914">
+          <rect width="24" height="24" fill="white" />
+        </clipPath>
+      </defs>
+    </svg>
+  </Icon>
+)
+
 export const LogoIcon = (props: IconProps) => (
   <Icon {...props}>
     <svg viewBox="0 0 116 39" fill="currentColor">
@@ -53,26 +135,26 @@ export const LogoIcon = (props: IconProps) => (
 
 export const XIcon = (props: IconProps) => (
   <Icon {...props}>
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <g clipPath="url(#clip0_8853_72)">
+    <svg viewBox="0 0 12 12" fill="none">
+      <g clipPath="url(#clip0_14056_956)">
         <path
-          d="M18.75 5.25L5.25 18.75"
-          stroke="#171717"
-          strokeWidth="1.5"
+          d="M9.375 2.625L2.625 9.375"
+          stroke="white"
+          strokeWidth="1.125"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
-          d="M18.75 18.75L5.25 5.25"
-          stroke="#171717"
-          strokeWidth="1.5"
+          d="M9.375 9.375L2.625 2.625"
+          stroke="white"
+          strokeWidth="1.125"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
       </g>
       <defs>
-        <clipPath id="clip0_8853_72">
-          <rect width="24" height="24" fill="white" />
+        <clipPath id="clip0_14056_956">
+          <rect width="12" height="12" fill="white" />
         </clipPath>
       </defs>
     </svg>
@@ -125,7 +207,7 @@ export const MenuIcon = (props: IconProps) => (
 
 export const MoonIcon = (props: IconProps) => (
   <Icon {...props}>
-    <svg viewBox="0 0 24 24" fill="currentColor">
+    <svg viewBox="0 0 24 24" fill="none">
       <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
     </svg>
   </Icon>
@@ -133,16 +215,16 @@ export const MoonIcon = (props: IconProps) => (
 
 export const SunIcon = (props: IconProps) => (
   <Icon {...props}>
-    <svg viewBox="0 0 24 24" fill="currentColor">
+    <svg viewBox="0 0 24 24" fill="none">
       <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2" stroke="currentColor" />
-      <path d="M12 20v2" stroke="currentColor" />
-      <path d="m4.93 4.93 1.41 1.41" stroke="currentColor" />
-      <path d="m17.66 17.66 1.41 1.41" stroke="currentColor" />
-      <path d="M2 12h2" stroke="currentColor" />
-      <path d="M20 12h2" stroke="currentColor" />
-      <path d="m6.34 17.66-1.41 1.41" stroke="currentColor" />
-      <path d="m19.07 4.93-1.41 1.41" stroke="currentColor" />
+      <path d="M12 2v2" />
+      <path d="M12 20v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+      <path d="m6.34 17.66-1.41 1.41" />
+      <path d="m19.07 4.93-1.41 1.41" />
     </svg>
   </Icon>
 )

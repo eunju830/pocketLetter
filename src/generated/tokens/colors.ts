@@ -10,6 +10,21 @@
  **/
 
 export const colorSchema = {
+  'grey.0': {
+    value: '#FFFFFF',
+  },
+  'grey.1': {
+    value: '#F7F7F7',
+  },
+  'grey.2': {
+    value: '#EAEBEC',
+  },
+  'grey.3': {
+    value: '#CFD2D5',
+  },
+  'grey.5': {
+    value: '#9FA4A9',
+  },
   'grey.8': {
     value: '#4E5053',
   },
