@@ -1,4 +1,6 @@
-import { Box, Image, Text, VStack } from '@chakra-ui/react'
+import { useState } from 'react'
+
+import { Box, Image, Spinner, Text, VStack } from '@chakra-ui/react'
 
 import { overlay } from 'overlay-kit'
 
@@ -22,12 +24,12 @@ export const LetterViewer = ({
   letter,
 }: LetterViewerProps) => {
   return (
-    <VStack w={'100%'} gap={'40px'}>
+    <VStack w={'100%'} gap={'40px'} overflowX={'hidden'}>
       <CommonBackground />
       {(image || imageDescription) && (
         <ImageWrapper image={image} imageDescription={imageDescription} />
       )}
-      <VStack w={'100%'} gap={'40px'} p={'0px 40px 64px'}>
+      <VStack w={'100%'} gap={'40px'} p={'0px 40px 64px'} maxW={'100%'}>
         {title && (
           <Text
             w={'100%'}
@@ -58,6 +60,8 @@ interface ImageWrapperProps {
 }
 
 const ImageWrapper = ({ image, imageDescription }: ImageWrapperProps) => {
+  const [isImageLoading, setIsImageLoading] = useState(!!image)
+
   const handleImageClick = () => {
     if (!image) return
 
@@ -70,39 +74,83 @@ const ImageWrapper = ({ image, imageDescription }: ImageWrapperProps) => {
       },
     )
   }
+
+  const handleImageLoad = () => {
+    setIsImageLoading(false)
+  }
+
+  const handleImageError = () => {
+    setIsImageLoading(false)
+  }
+
   return (
     <VStack
       w={'100%'}
+      minW={'100%'}
       h={'100%'}
       p={'0 37px'}
       position={'relative'}
       gap={0}
       justifyContent={'center'}
-      alignItems={'center'}
+      alignItems={'stretch'}
       mt={'34px'}
     >
       <Image
-        w={'100%'}
         src={MY_IMAGES.COMMON_FLOWER.src}
         alt={MY_IMAGES.COMMON_FLOWER.alt}
         boxSize={'64px'}
-        transform={'rotate(2deg)'}
         zIndex={1000}
         position={'absolute'}
         top={'-34px'}
+        left={'50%'}
+        style={{ transform: 'translateX(-50%) rotate(2deg)' }}
       />
       <VStack
         w={'100%'}
-        h={'100%'}
+        minW={'100%'}
+        minH={image ? 'auto' : '300px'}
         p={'32px 16px 12px'}
         bg={'#F8FAF8'}
         transform={'rotate(2deg)'}
         boxShadow={'0 4px 16px 0 rgba(0, 0, 0, 0.16)'}
         onClick={handleImageClick}
+        gap={'12px'}
+        justifyContent={image ? 'flex-start' : 'center'}
+        alignItems={'stretch'}
       >
         {image && (
-          <Box w={'100%'} h={'100%'}>
-            <Image src={image} />
+          <Box
+            w={'100%'}
+            minW={'100%'}
+            position={'relative'}
+            minH={isImageLoading ? '200px' : 'auto'}
+            display={'flex'}
+            alignItems={'center'}
+            justifyContent={'center'}
+          >
+            {isImageLoading && (
+              <Box
+                position={'absolute'}
+                top={'50%'}
+                left={'50%'}
+                transform={'translate(-50%, -50%)'}
+              >
+                <Spinner size="lg" color="primary.500" />
+              </Box>
+            )}
+            <Image
+              src={image}
+              w={'100%'}
+              minW={'100%'}
+              h={'auto'}
+              objectFit={'contain'}
+              onLoad={handleImageLoad}
+              onError={handleImageError}
+              style={{
+                display: isImageLoading ? 'none' : 'block',
+                width: '100%',
+              }}
+            />
           </Box>
         )}
 

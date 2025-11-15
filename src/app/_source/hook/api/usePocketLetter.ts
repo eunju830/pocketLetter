@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { overlay } from 'overlay-kit'
 
+import { showToast } from '@/components/toaster'
 import { PocketLetter } from '@/types/pocketletter'
 
 import { OVERLAY_IDS } from '../../components/drawer/overlayIds'
@@ -121,9 +122,10 @@ export const useCreateLetter = () => {
       })
       router.push('/')
       overlay.close(OVERLAY_IDS.CREATE)
+      showToast({ description: '편지 작성이 완료되었어요' })
     },
     onError: (error) => {
-      alert(error.message)
+      showToast({ description: '편지 작성에 실패했어요' })
       console.error(error)
     },
   })
@@ -141,10 +143,12 @@ export const useDeleteLetter = () => {
     onSuccess: (_, variables) => {
       queryClient.setQueryData(POCKET_LETTER_KEYS.detail(variables.uid), null)
       overlay.close(OVERLAY_IDS.RESET)
+      showToast({ description: '편지가 초기화되었어요' })
     },
     onError: (error) => {
-      alert('편지 삭제 실패: ' + error.message)
-      console.error(error)
+      showToast({ description: '편지 초기화에 실패했어요' })
+
+      console.error('편지 삭제 실패: ' + error.message)
     },
   })
 }

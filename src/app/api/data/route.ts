@@ -28,13 +28,36 @@ export async function POST(request: NextRequest) {
     let imageUrl: string | null = null
 
     if (imageFile && imageFile.size > 0) {
-      console.log('Uploading image:', imageFile.name, 'Size:', imageFile.size)
+      const fileSizeMB = (imageFile.size / 1024 / 1024).toFixed(2)
+      console.log(
+        'Uploading image:',
+        imageFile.name,
+        'Size:',
+        fileSizeMB,
+        'MB',
+        `(${imageFile.size} bytes)`,
+      )
+
+      // 1MB 초과 시 에러 반환
+      if (imageFile.size > 1024 * 1024) {
+        return NextResponse.json(
+          {
+            error: `이미지 파일 크기가 1MB를 초과합니다. (현재: ${fileSizeMB}MB)`,
+          },
+          { status: 400 },
+        )
+      }
+
       const uploadedUrl = await uploadImage(imageFile, uid)
       if (uploadedUrl) {
         imageUrl = uploadedUrl
         console.log('Image uploaded successfully:', uploadedUrl)
       } else {
         console.error('Failed to upload image')
+        return NextResponse.json(
+          { error: '이미지 업로드에 실패했습니다.' },
+          { status: 500 },
+        )
       }
     }
 

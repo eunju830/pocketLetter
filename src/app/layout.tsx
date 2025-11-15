@@ -2,6 +2,7 @@ import { Metadata, Viewport } from 'next'
 
 import { OverlayProvider } from 'overlay-kit'
 
+import { Toaster } from '@/components/toaster'
 import { Provider as ThemeProvider } from '@/components/ui/provider'
 import { ENV } from '@/configs/env'
 import { ownglyph, pretendard, ridiBatang } from '@/generated/fonts/next-fonts'
@@ -109,6 +110,7 @@ export default function RootLayout({
         <AppProvider>
           <ThemeProvider>
             <OverlayProvider>{children}</OverlayProvider>
+            <Toaster />
           </ThemeProvider>
         </AppProvider>
       </body>

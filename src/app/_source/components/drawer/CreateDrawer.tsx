@@ -13,6 +13,7 @@ import {
   VStack,
 } from '@chakra-ui/react'
 
+import imageCompression from 'browser-image-compression'
 import { overlay } from 'overlay-kit'
 
 import { DrawerBasis } from '@/components/@drawer/drawer-basis'
@@ -54,15 +55,72 @@ export const CreateDrawer = ({ open, onClose }: CreateDrawerProps) => {
     fileInputRef.current?.click()
   }
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
-    if (file) {
-      setValue('image', file)
+    if (!file) return
+
+    try {
+      console.log('원본 파일 크기:', (file.size / 1024 / 1024).toFixed(2), 'MB')
+
+      // 이미지 압축 옵션 (화질 최대한 유지하면서 1MB 이하로)
+      const options = {
+        maxSizeMB: 1, // 최대 1MB
+        maxWidthOrHeight: 1920, // 최대 너비/높이 (고화질 유지)
+        useWebWorker: true, // 웹 워커 사용으로 성능 향상
+        fileType: file.type, // 원본 파일 타입 유지
+        initialQuality: 0.9, // 초기 품질 90% (고화질)
+        alwaysKeepResolution: false, // 해상도는 조정 가능하게
+      }
+
+      // 이미지 압축
+      const compressedFile = await imageCompression(file, options)
+
+      console.log(
+        '압축 후 파일 크기:',
+        (compressedFile.size / 1024 / 1024).toFixed(2),
+        'MB',
+      )
+
+      // 1MB 초과 시 경고
+      if (compressedFile.size > 1024 * 1024) {
+        console.warn(
+          '압축 후에도 1MB를 초과합니다:',
+          (compressedFile.size / 1024 / 1024).toFixed(2),
+          'MB',
+        )
+        // 추가 압축 시도
+        const retryOptions = {
+          ...options,
+          maxSizeMB: 0.9, // 0.9MB로 더 강하게 압축
+          initialQuality: 0.8, // 품질을 80%로 낮춤
+        }
+        const retryCompressed = await imageCompression(file, retryOptions)
+        console.log(
+          '재압축 후 파일 크기:',
+          (retryCompressed.size / 1024 / 1024).toFixed(2),
+          'MB',
+        )
+        setValue('image', retryCompressed)
+        const reader = new FileReader()
+        reader.onloadend = () => {
+          setImagePreview(reader.result as string)
+        }
+        reader.readAsDataURL(retryCompressed)
+        return
+      }
+
+      // 압축된 파일로 설정
+      setValue('image', compressedFile)
+
+      // 미리보기용으로 압축된 이미지 표시
       const reader = new FileReader()
       reader.onloadend = () => {
         setImagePreview(reader.result as string)
       }
-      reader.readAsDataURL(file)
+      reader.readAsDataURL(compressedFile)
+    } catch (error) {
+      console.error('이미지 압축 실패:', error)
+      alert('이미지 처리에 실패했습니다.')
     }
   }
 
