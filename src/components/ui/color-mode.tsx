@@ -2,8 +2,8 @@
 
 import * as React from 'react'
 
-import { ThemeProvider, useTheme } from 'next-themes'
 import type { ThemeProviderProps } from 'next-themes'
+import { ThemeProvider, useTheme } from 'next-themes'
 
 import type { IconButtonProps, SpanProps } from '@chakra-ui/react'
 import { ClientOnly, IconButton, Skeleton, Span } from '@chakra-ui/react'
@@ -61,7 +61,6 @@ export const ColorModeButton = React.forwardRef<
     <ClientOnly fallback={<Skeleton boxSize="8" />}>
       <IconButton
         onClick={toggleColorMode}
-        variant="ghost"
         aria-label="Toggle color mode"
         size="sm"
         ref={ref}

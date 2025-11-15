@@ -3,8 +3,8 @@ import {
   FetchHelperDefaultOptions,
   FetchHelperType,
   fetchHelper,
+  jwtDecode,
 } from '@toktokhan-dev/universal'
-import { jwtDecode } from '@toktokhan-dev/universal'
 
 import { ENV } from '@/configs/env'
 import { COOKIE_KEYS } from '@/constants/cookie-keys'

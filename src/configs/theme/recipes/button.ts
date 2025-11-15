@@ -9,7 +9,7 @@ export const buttonRecipe = defineRecipe({
     justifyContent: 'center',
     userSelect: 'none',
     position: 'relative',
-    borderRadius: 'l2',
+    borderRadius: '10px',
     whiteSpace: 'nowrap',
     verticalAlign: 'middle',
     borderWidth: '1px',
@@ -29,147 +29,41 @@ export const buttonRecipe = defineRecipe({
     _icon: {
       flexShrink: '0',
     },
+    _focusVisible: {
+      outline: 'none',
+      boxShadow: 'none',
+    },
   },
   variants: {
     size: {
-      '2xs': {
-        h: '6',
-        minW: '6',
-        textStyle: 'xs',
-        px: '2',
-        gap: '1',
-        _icon: {
-          width: '3.5',
-          height: '3.5',
-        },
-      },
-      xs: {
-        h: '8',
-        minW: '8',
-        textStyle: 'xs',
-        px: '2.5',
-        gap: '1',
-        _icon: {
-          width: '4',
-          height: '4',
-        },
-      },
       sm: {
-        h: '9',
-        minW: '9',
-        px: '3.5',
-        textStyle: 'sm',
-        gap: '2',
-        _icon: {
-          width: '4',
-          height: '4',
-        },
+        h: '38px',
+        textStyle: 'ridi-14',
+        p: '8px 16px',
       },
       md: {
-        h: '10',
-        minW: '10',
-        textStyle: 'sm',
-        px: '4',
-        gap: '2',
-        _icon: {
-          width: '5',
-          height: '5',
-        },
+        h: '48px',
+        textStyle: 'pre-heading-4',
       },
       lg: {
-        h: '11',
-        minW: '11',
-        textStyle: 'md',
-        px: '5',
-        gap: '3',
-        _icon: {
-          width: '5',
-          height: '5',
-        },
-      },
-      xl: {
-        h: '12',
-        minW: '12',
-        textStyle: 'md',
-        px: '5',
-        gap: '2.5',
-        _icon: {
-          width: '5',
-          height: '5',
-        },
-      },
-      '2xl': {
-        h: '16',
-        minW: '16',
-        textStyle: 'lg',
-        px: '7',
-        gap: '3',
-        _icon: {
-          width: '6',
-          height: '6',
-        },
+        h: '52px',
+        textStyle: 'pre-heading-5',
       },
     },
     variant: {
-      solid: {
-        bg: 'colorPalette.solid',
-        color: 'colorPalette.contrast',
-        _hover: {
-          bg: 'colorPalette.solid/90',
-        },
-        _expanded: {
-          bg: 'colorPalette.solid/90',
-        },
-      },
-      subtle: {
-        bg: 'colorPalette.subtle',
-        color: 'colorPalette.fg',
-        _hover: {
-          bg: 'colorPalette.muted',
-        },
-        _expanded: {
-          bg: 'colorPalette.muted',
-        },
-      },
-      surface: {
-        bg: 'colorPalette.subtle',
-        color: 'colorPalette.fg',
-        shadow: '0 0 0px 1px var(--shadow-color)',
-        shadowColor: 'colorPalette.muted',
-        _hover: {
-          bg: 'colorPalette.muted',
-        },
-        _expanded: {
-          bg: 'colorPalette.muted',
-        },
+      primary: {
+        bg: 'primary.1',
+        color: 'grey.0',
       },
       outline: {
-        borderWidth: '1px',
-        borderColor: 'colorPalette.muted',
-        color: 'colorPalette.fg',
-        _hover: {
-          bg: 'colorPalette.subtle',
-        },
-        _expanded: {
-          bg: 'colorPalette.subtle',
-        },
-      },
-      ghost: {
-        color: 'colorPalette.fg',
-        _hover: {
-          bg: 'colorPalette.subtle',
-        },
-        _expanded: {
-          bg: 'colorPalette.subtle',
-        },
-      },
-      plain: {
-        color: 'colorPalette.fg',
+        bg: 'grey.0',
+        color: 'grey.8',
+        borderColor: 'grey.3',
       },
     },
   },
   defaultVariants: {
     size: 'md',
-    variant: 'solid',
+    variant: 'primary',
   },
 })

@@ -10,4 +10,10 @@ export const fonts = defineTokens.fonts({
   'Pretendard Variable': {
     value: 'var(--font-pretendard)',
   },
+  RIDIBatang: {
+    value: 'var(--font-ridi-batang)',
+  },
+  Ownglyph: {
+    value: 'var(--font-ownglyph)',
+  },
 })

@@ -17,4 +17,8 @@ export const ENV = {
   GA_KEY: process.env.NEXT_PUBLIC_GA_KEY,
   /** For: API revalidate */
   X_API_KEY: process.env.NEXT_X_API_KEY,
+
+  // TagMe
+  TAGME_PROJECT_CODE: process.env.NEXT_PUBLIC_PROJECT_CODE,
+  TAGME_SECRET_CODE: process.env.NEXT_PUBLIC_SECRET_CODE,
 } as const

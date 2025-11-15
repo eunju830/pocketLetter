@@ -21,7 +21,8 @@ const config: RootConfig<{
     basePath: '/images',
   },
   'gen:api': {
-    swaggerSchemaUrl: 'https://sales-api-dev.pluuug.com/openapi.json/',
+    swaggerSchemaUrl:
+      'https://service-api.dev.tagme.my/v3/api-docs/1.%20%EC%9D%BC%EB%B0%98%20API',
     httpClientType: 'fetch',
     instancePath: '@/configs/fetch/fetch-extend',
   },

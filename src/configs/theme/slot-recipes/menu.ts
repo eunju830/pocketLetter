@@ -21,14 +21,18 @@ export const menuSlotRecipe = defineSlotRecipe({
   ],
   base: {
     content: {
+      minW: '160px',
       outline: 0,
-      bg: 'bg.panel',
-      boxShadow: 'lg',
+      bg: 'grey.0',
+      border: '1px solid',
+      borderColor: 'grey.2',
+      borderRadius: '10px',
+      boxShadow:
+        '0 20px 80px 0 rgba(27, 28, 29, 0.04), 0 4px 10px 0 rgba(27, 28, 29, 0.04)',
       color: 'fg',
       maxHeight: 'var(--available-height)',
       '--menu-z-index': 'zIndex.dropdown',
-      zIndex: 'calc(var(--menu-z-index) + var(--layer-index, 0))',
-      borderRadius: 'l2',
+      zIndex: '9999',
       overflow: 'hidden',
       overflowY: 'auto',
       _open: {
@@ -40,14 +44,19 @@ export const menuSlotRecipe = defineSlotRecipe({
         animationDuration: 'faster',
       },
     },
+    trigger: {
+      cursor: 'pointer',
+    },
     item: {
       textDecoration: 'none',
-      color: 'fg',
+      p: '12px',
+      textStyle: 'pre-body-6',
+      color: 'grey.8',
       userSelect: 'none',
       borderRadius: 'l1',
+      cursor: 'pointer',
       width: '100%',
       display: 'flex',
-      cursor: 'menuitem',
       alignItems: 'center',
       textAlign: 'start',
       position: 'relative',
@@ -87,52 +96,7 @@ export const menuSlotRecipe = defineSlotRecipe({
     },
   },
   variants: {
-    variant: {
-      subtle: {
-        item: {
-          _highlighted: {
-            bg: 'bg.emphasized/60',
-          },
-        },
-      },
-      solid: {
-        item: {
-          _highlighted: {
-            bg: 'colorPalette.solid',
-            color: 'colorPalette.contrast',
-          },
-        },
-      },
-    },
-    size: {
-      sm: {
-        content: {
-          minW: '8rem',
-          padding: '1',
-        },
-        item: {
-          gap: '1',
-          textStyle: 'xs',
-          py: '1',
-          px: '1.5',
-        },
-      },
-      md: {
-        content: {
-          minW: '8rem',
-          padding: '1.5',
-        },
-        item: {
-          gap: '2',
-          textStyle: 'sm',
-          py: '1.5',
-          px: '2',
-        },
-      },
-    },
+    size: {},
   },
-  defaultVariants: {
-    size: 'md',
-    variant: 'subtle',
-  },
+  defaultVariants: {},
 })

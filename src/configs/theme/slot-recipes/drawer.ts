@@ -17,11 +17,11 @@ export const drawerSlotRecipe = defineSlotRecipe({
   className: 'chakra-drawer',
   base: {
     backdrop: {
-      bg: 'blackAlpha.500',
+      bg: 'grey-transparent.400',
       pos: 'fixed',
       insetInlineStart: 0,
       top: 0,
-      w: '100vw',
+      w: '100dvw',
       h: '100dvh',
       zIndex: 'modal',
       _open: {
@@ -36,7 +36,7 @@ export const drawerSlotRecipe = defineSlotRecipe({
     positioner: {
       display: 'flex',
       width: '100vw',
-      height: '100dvh',
+      height: '100vh',
       position: 'fixed',
       insetInlineStart: 0,
       top: 0,
@@ -48,13 +48,12 @@ export const drawerSlotRecipe = defineSlotRecipe({
       flexDirection: 'column',
       position: 'relative',
       width: '100%',
+      p: '40px 48px',
       outline: 0,
       zIndex: 'modal',
-      textStyle: 'sm',
       maxH: '100dvh',
       color: 'inherit',
-      bg: 'bg.panel',
-      boxShadow: 'lg',
+
       _open: {
         animationDuration: 'slowest',
         animationTimingFunction: 'ease-in-smooth',
@@ -66,13 +65,10 @@ export const drawerSlotRecipe = defineSlotRecipe({
     },
     header: {
       flex: 0,
-      px: '6',
-      pt: '6',
-      pb: '4',
+      p: '12px 20px',
     },
     body: {
-      px: '6',
-      py: '2',
+      p: '0',
       flex: '1',
       overflow: 'auto',
     },
@@ -81,9 +77,7 @@ export const drawerSlotRecipe = defineSlotRecipe({
       alignItems: 'center',
       justifyContent: 'flex-end',
       gap: '3',
-      px: '6',
-      pt: '2',
-      pb: '4',
+      p: '16px 20px',
     },
     title: {
       textStyle: 'lg',
@@ -94,39 +88,7 @@ export const drawerSlotRecipe = defineSlotRecipe({
     },
   },
   variants: {
-    size: {
-      xs: {
-        content: {
-          maxW: 'xs',
-        },
-      },
-      sm: {
-        content: {
-          maxW: 'md',
-        },
-      },
-      md: {
-        content: {
-          maxW: 'lg',
-        },
-      },
-      lg: {
-        content: {
-          maxW: '2xl',
-        },
-      },
-      xl: {
-        content: {
-          maxW: '4xl',
-        },
-      },
-      full: {
-        content: {
-          maxW: '100vw',
-          h: '100dvh',
-        },
-      },
-    },
+    size: {},
     placement: {
       start: {
         positioner: {
@@ -171,7 +133,6 @@ export const drawerSlotRecipe = defineSlotRecipe({
           alignItems: 'flex-start',
         },
         content: {
-          maxW: '100%',
           _open: {
             animationName: 'slide-from-top-full, fade-in',
           },
@@ -185,7 +146,6 @@ export const drawerSlotRecipe = defineSlotRecipe({
           alignItems: 'flex-end',
         },
         content: {
-          maxW: '100%',
           _open: {
             animationName: 'slide-from-bottom-full, fade-in',
           },
@@ -207,7 +167,6 @@ export const drawerSlotRecipe = defineSlotRecipe({
     },
   },
   defaultVariants: {
-    size: 'xs',
     placement: 'end',
   },
 })

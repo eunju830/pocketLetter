@@ -4,11 +4,13 @@ import { immer } from 'zustand/middleware/immer'
 
 export type GlobalStore = {
   isClient: boolean
+  uid: string | null
   count: number
   nested: {
     count: number
   }
   updateCount: (num: number) => void
+  setUid: (uid: string | null) => void
 }
 
 /**
@@ -26,8 +28,9 @@ export const {
   withProvider: withGlobalProvider,
 } = createStoreContext(
   withSetter(
-    immer<GlobalStore>((set, get, store) => ({
+    immer<GlobalStore>((set) => ({
       isClient: false,
+      uid: null,
       count: 0,
       nested: {
         count: 0,
@@ -37,6 +40,10 @@ export const {
       updateCount: (count: number) =>
         set((state) => {
           state.count = +((state.count / count) * 3 + 1).toFixed(2)
+        }),
+      setUid: (uid: string | null) =>
+        set((state) => {
+          state.uid = uid
         }),
     })),
   ),

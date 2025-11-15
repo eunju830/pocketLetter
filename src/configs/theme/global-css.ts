@@ -39,7 +39,4 @@ export const globalCss = defineGlobalStyles({
   '*::placeholder': {
     color: 'fg.muted/80',
   },
-  '*::selection': {
-    bg: 'colorPalette.muted/80',
-  },
 })
