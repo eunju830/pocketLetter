@@ -34,7 +34,7 @@ export const toastSlotRecipe = defineSlotRecipe({
         transition: 'translate 400ms, scale 400ms, opacity 200ms',
         transitionTimingFunction: 'cubic-bezier(0.06, 0.71, 0.55, 1)',
       },
-      bg: 'bg.panel',
+      bg: 'rgba(27, 28, 29, 0.8)',
       color: 'fg',
       boxShadow: 'xl',
       '--toast-trigger-bg': 'colors.bg.muted',
