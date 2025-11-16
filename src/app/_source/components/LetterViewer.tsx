@@ -66,8 +66,19 @@ const ImageWrapper = ({ image, imageDescription }: ImageWrapperProps) => {
     if (!image) return
 
     overlay.open(
-      ({ isOpen, close }) => {
-        return <ImageDrawer open={isOpen} onClose={close} image={image} />
+      ({ isOpen, close, unmount }) => {
+        return (
+          <ImageDrawer
+            open={isOpen}
+            onClose={() => {
+              close()
+              setTimeout(() => {
+                unmount()
+              }, 300)
+            }}
+            image={image}
+          />
+        )
       },
       {
         overlayId: OVERLAY_IDS.IMAGE,

@@ -11,8 +11,18 @@ import { OVERLAY_IDS } from './drawer/overlayIds'
 export const Home = () => {
   const handleCreateLetter = () => {
     overlay.open(
-      ({ isOpen, close }) => {
-        return <CreateDrawer open={isOpen} onClose={close} />
+      ({ isOpen, close, unmount }) => {
+        return (
+          <CreateDrawer
+            open={isOpen}
+            onClose={() => {
+              close()
+              setTimeout(() => {
+                unmount()
+              }, 300)
+            }}
+          />
+        )
       },
       {
         overlayId: OVERLAY_IDS.CREATE,

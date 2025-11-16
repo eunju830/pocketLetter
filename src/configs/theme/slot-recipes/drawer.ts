@@ -36,7 +36,7 @@ export const drawerSlotRecipe = defineSlotRecipe({
     positioner: {
       display: 'flex',
       width: '100vw',
-      height: '100vh',
+      height: '100dvh',
       position: 'fixed',
       insetInlineStart: 0,
       top: 0,

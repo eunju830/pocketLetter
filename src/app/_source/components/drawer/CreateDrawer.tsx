@@ -144,8 +144,6 @@ export const CreateDrawer = ({ open, onClose }: CreateDrawerProps) => {
       imageDescription: data.imageDescription,
       image: data.image,
     })
-
-    console.log(data)
   })
 
   const handlePreview = () => {
