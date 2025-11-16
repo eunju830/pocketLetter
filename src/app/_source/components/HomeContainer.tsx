@@ -88,10 +88,9 @@ export const HomeContainer = () => {
 
   return (
     <Center h={'100%'}>
-      <Home />
-      {/* {shouldShowLoading && <Loading />}
+      {shouldShowLoading && <Loading />}
       {shouldShowError && <Error />}
-      {shouldShowHome && <Home />} */}
+      {shouldShowHome && <Home />}
       {shouldShowLetter && (
         <Letter
           image={letterData?.data?.image_url}
