@@ -108,7 +108,7 @@ export default function RootLayout({
       </head>
       <body>
         <AppProvider>
-          <ThemeProvider>
+          <ThemeProvider forcedTheme="light">
             <OverlayProvider>{children}</OverlayProvider>
             <Toaster />
           </ThemeProvider>
