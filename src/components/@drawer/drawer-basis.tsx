@@ -55,17 +55,11 @@ export const DrawerBasis = ({
           w={'100% !important'}
           h={'100% !important'}
           bg={'transparent.basic.2'}
-          position="absolute"
+          position="fixed"
           top={0}
           left={0}
         />
-        <Drawer.Positioner
-          position="absolute"
-          top={0}
-          left={0}
-          w="100%"
-          h="100%"
-        >
+        <Drawer.Positioner position="fixed" top={0} left={0} w="100%" h="100%">
           <Drawer.Content bg="background.basic.1" p={'0'} {...styles?.content}>
             {header && (
               <Drawer.Header {...styles?.header}>{header}</Drawer.Header>

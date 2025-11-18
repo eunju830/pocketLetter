@@ -7,7 +7,7 @@ export const CommonBackground = () => {
     <Box
       w={'100%'}
       h={'100%'}
-      position={'absolute'}
+      position={'fixed'}
       top={0}
       left={0}
       zIndex={-1}

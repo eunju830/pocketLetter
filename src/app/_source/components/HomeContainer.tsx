@@ -87,7 +87,7 @@ export const HomeContainer = () => {
     !isLoading && !hasCriticalError && hasUid && !!letterData
 
   return (
-    <Center h={'100dvh'}>
+    <Center h={'100%'}>
       {shouldShowLoading && <Loading />}
       {shouldShowError && <Error />}
       {shouldShowHome && <Home />}
