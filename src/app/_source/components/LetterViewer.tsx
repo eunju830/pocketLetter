@@ -1,12 +1,15 @@
 import { useState } from 'react'
 
-import { Box, Image, Spinner, Text, VStack } from '@chakra-ui/react'
+import { Box, Button, Image, Spinner, Text, VStack } from '@chakra-ui/react'
 
 import { overlay } from 'overlay-kit'
 
 import { MY_IMAGES } from '@/generated/path/images'
 
-import { CommonBackground } from './CommonBackground'
+import {
+  CommonBackground,
+  type CommonBackgroundPosition,
+} from './CommonBackground'
 import { ImageDrawer } from './drawer/ImageDrawer'
 import { OVERLAY_IDS } from './drawer/overlayIds'
 
@@ -15,6 +18,9 @@ interface LetterViewerProps {
   imageDescription?: string
   title?: string
   letter: string
+  onSaveLetter?: () => void
+  backgroundPosition?: CommonBackgroundPosition
+  contentRef?: React.RefObject<HTMLDivElement>
 }
 
 export const LetterViewer = ({
@@ -22,34 +28,60 @@ export const LetterViewer = ({
   imageDescription,
   title,
   letter,
+  onSaveLetter,
+  backgroundPosition = 'absolute',
+  contentRef,
 }: LetterViewerProps) => {
   return (
-    <VStack w={'100%'} gap={'40px'} overflowX={'hidden'}>
-      <CommonBackground />
-      {(image || imageDescription) && (
-        <ImageWrapper image={image} imageDescription={imageDescription} />
-      )}
-      <VStack w={'100%'} gap={'40px'} p={'0px 40px 64px'} maxW={'100%'}>
-        {title && (
-          <Text
+    <VStack
+      w={'100%'}
+      gap={'0'}
+      position={'relative'}
+      overflow={'hidden'}
+      alignItems={'stretch'}
+    >
+      <Box ref={contentRef} position={'relative'}>
+        <CommonBackground position={backgroundPosition} />
+        <VStack w={'100%'} gap={'40px'} overflowX={'hidden'}>
+          {(image || imageDescription) && (
+            <ImageWrapper image={image} imageDescription={imageDescription} />
+          )}
+          <VStack w={'100%'} gap={'40px'} p={'0px 40px 64px'} maxW={'100%'}>
+            {title && (
+              <Text
+                w={'100%'}
+                textStyle={'ridi-32'}
+                color={'grey.8'}
+                textAlign={'left'}
+              >
+                {title}
+              </Text>
+            )}
+            <Text
+              w={'100%'}
+              textStyle={'ridi-20'}
+              color={'grey.8'}
+              whiteSpace={'pre-line'}
+              textAlign={'left'}
+            >
+              {letter}
+            </Text>
+          </VStack>
+        </VStack>
+      </Box>
+
+      {onSaveLetter && (
+        <Box w={'100%'} p={'0 20px 16px'}>
+          <Button
             w={'100%'}
-            textStyle={'ridi-32'}
-            color={'grey.8'}
-            textAlign={'left'}
+            variant={'primary'}
+            size={'lg'}
+            onClick={onSaveLetter}
           >
-            {title}
-          </Text>
-        )}
-        <Text
-          w={'100%'}
-          textStyle={'ridi-20'}
-          color={'grey.8'}
-          whiteSpace={'pre-line'}
-          textAlign={'left'}
-        >
-          {letter}
-        </Text>
-      </VStack>
+            편지 저장하기
+          </Button>
+        </Box>
+      )}
     </VStack>
   )
 }

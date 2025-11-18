@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 
-import { Box, HStack, VStack } from '@chakra-ui/react'
+import { HStack, VStack } from '@chakra-ui/react'
 
 import html2canvas from 'html2canvas'
 import { overlay } from 'overlay-kit'
@@ -75,13 +75,13 @@ export const Letter = ({
   return (
     <VStack
       w={'100%'}
-      // minH={'100dvh'}
+      minH={'100dvh'}
       borderRadius={'8px'}
       flexDir={'column'}
       position={'relative'}
       overflowX={'hidden'}
     >
-      <CommonBackground />
+      <CommonBackground position="absolute" />
       <HStack w={'100%'} justifyContent={'flex-end'} p={'12px 20px'}>
         <CustomMenu
           trigger={<DotsThreeVerticalIcon boxSize={'28px'} color={'grey.8'} />}
@@ -94,25 +94,17 @@ export const Letter = ({
                 color: 'red',
               },
             },
-            {
-              label: '편지 저장',
-              value: 'save',
-              onClick: handleSaveLetter,
-              style: {
-                bg: 'grey.1',
-              },
-            },
           ]}
         />
       </HStack>
-      <Box w={'100%'} ref={letterViewerRef}>
-        <LetterViewer
-          image={image}
-          imageDescription={imageDescription}
-          title={title}
-          letter={letter}
-        />
-      </Box>
+      <LetterViewer
+        image={image}
+        imageDescription={imageDescription}
+        title={title}
+        letter={letter}
+        onSaveLetter={handleSaveLetter}
+        contentRef={letterViewerRef}
+      />
     </VStack>
   )
 }

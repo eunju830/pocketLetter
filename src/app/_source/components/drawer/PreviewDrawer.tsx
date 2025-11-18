@@ -48,6 +48,7 @@ export const PreviewDrawer = ({
           imageDescription={imageDescription}
           title={title}
           letter={letter}
+          backgroundPosition="fixed"
         />
       }
     />
