@@ -75,6 +75,7 @@ export const Letter = ({
   return (
     <VStack
       w={'100%'}
+      h={'100%'}
       minH={'100dvh'}
       borderRadius={'8px'}
       flexDir={'column'}
